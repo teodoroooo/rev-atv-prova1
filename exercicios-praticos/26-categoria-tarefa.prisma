@@ -1,0 +1,12 @@
+model Category {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  name  String
+  tasks Task[]
+}
+
+model Task {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  title      String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  categoryId String   @db.ObjectId
+}
